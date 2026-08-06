@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#343a40;
+}
+
+/* Container */
+
+.container{
+    max-width:1400px;
+}
+
+/* Page Title */
+
+.page-title{
+    font-size:32px;
+    font-weight:700;
+    color:#1e3a8a;
+    margin-bottom:30px;
+}
+
+/* Breadcrumb */
+
+.breadcrumb{
+    background:#fff;
+    padding:15px 22px;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+    font-weight:500;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+}
+
+/* Cards */
+
+.card{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+/* Dashboard Cards */
+
+.dashboard-card{
+    color:#fff;
+    text-align:center;
+    padding:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.dashboard-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    top:-60px;
+    right:-60px;
+}
+
+.dashboard-card i{
+    font-size:50px;
+    margin-bottom:18px;
+}
+
+.dashboard-card h5{
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.dashboard-card h2{
+    font-size:34px;
+    font-weight:700;
+}
+
+/* Better Gradient Colors */
+
+.bg-primary{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;
+}
+
+.bg-warning{
+    background:linear-gradient(135deg,#f59e0b,#d97706)!important;
+}
+
+.bg-success{
+    background:linear-gradient(135deg,#16a34a,#15803d)!important;
+}
+
+.bg-danger{
+    background:linear-gradient(135deg,#ef4444,#dc2626)!important;
+}
+
+.bg-info{
+    background:linear-gradient(135deg,#06b6d4,#0284c7)!important;
+}
+
+/* Buttons */
+
+.btn{
+    border-radius:16px;
+    height:58px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Card Header */
+
+.card-header{
+    border:none;
+    padding:18px 24px;
+    font-weight:600;
+}
+
+/* Search */
+
+.form-control{
+    height:50px;
+    border-radius:14px;
+    border:1px solid #d6dce5;
+}
+
+.form-control:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
+}
+
+/* Badge */
+
+.badge{
+    border-radius:12px;
+    padding:12px 18px;
+}
+
+/* Table */
+
+.table{
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#2563eb;
+    color:white;
+}
+
+.table thead th{
+    border:none;
+    text-align:center;
+    padding:16px;
+    font-weight:600;
+}
+
+.table td{
+    text-align:center;
+    vertical-align:middle;
+    padding:15px;
+}
+
+.table tbody tr{
+    transition:.25s;
+}
+
+.table tbody tr:hover{
+    background:#eef5ff;
+}
+
+/* Table Header Override */
+
+.table-primary{
+    background:#2563eb!important;
+    color:white!important;
+}
+
+/* Icons */
+
+.fa-users,
+.fa-calendar-alt,
+.fa-check-circle,
+.fa-laptop,
+.fa-truck{
+    filter:drop-shadow(0 5px 10px rgba(0,0,0,.15));
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.page-title{
+    font-size:26px;
+}
+
+.dashboard-card{
+    padding:20px;
+}
+
+.dashboard-card i{
+    font-size:42px;
+}
+
+.dashboard-card h2{
+    font-size:28px;
+}
+
+.btn{
+    height:54px;
+}
+
+.card-body{
+    padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div th:replace="fragments/adminNavbar :: navbar"></div>
+
+<div class="container mt-4">
+
+<nav class="breadcrumb shadow-sm">
+
+<a class="breadcrumb-item"
+th:href="@{/admin/dashboard}">
+
+Dashboard
+
+</a>
+
+<span class="breadcrumb-item active">
+
+Home
+
+</span>
+
+</nav>
+
+<h2 class="page-title mb-4">
+
+<i class="fas fa-chart-line"></i>
+
+Admin Dashboard
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card bg-primary dashboard-card">
+
+<div class="card-body">
+
+<i class="fas fa-users"></i>
+
+<h5>Total Employees</h5>
+
+<h2 th:text="${dashboard.employees}"></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card bg-warning dashboard-card">
+
+<div class="card-body">
+
+<i class="fas fa-calendar-alt"></i>
+
+<h5>Pending Leaves</h5>
+
+<h2 th:text="${dashboard.pendingLeaves}"></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card bg-success dashboard-card">
+
+<div class="card-body">
+
+<i class="fas fa-check-circle"></i>
+
+<h5>Approved Leaves</h5>
+
+<h2 th:text="${dashboard.approvedLeaves}"></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card bg-danger dashboard-card">
+
+<div class="card-body">
+
+<i class="fas fa-laptop"></i>
+
+<h5>Pending Assets</h5>
+
+<h2 th:text="${dashboard.pendingAssets}"></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-12">
+
+<div class="card bg-info dashboard-card">
+
+<div class="card-body">
+
+<i class="fas fa-truck"></i>
+
+<h5>Delivered Assets</h5>
+
+<h2 th:text="${dashboard.deliveredAssets}"></h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Quick Actions -->
+
+<div class="row mt-5 g-3">
+
+<div class="col-md-3">
+
+<a th:href="@{/admin/employees}"
+class="btn btn-primary w-100 p-3">
+
+<i class="fas fa-users"></i>
+
+Employee Management
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a th:href="@{/admin/leaves}"
+class="btn btn-warning w-100 p-3">
+
+<i class="fas fa-calendar-check"></i>
+
+Leave Requests
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a th:href="@{/admin/assets}"
+class="btn btn-success w-100 p-3">
+
+<i class="fas fa-laptop"></i>
+
+Asset Requests
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a th:href="@{/admin/logout}"
+class="btn btn-danger w-100 p-3">
+
+<i class="fas fa-sign-out-alt"></i>
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Employee Table -->
+<!-- Employee Table -->
+
+<div class="card shadow-lg mt-5">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4 class="mb-0">
+
+            <i class="fas fa-users"></i>
+
+            Employee Details
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row mb-3">
+
+            <div class="col-md-6">
+
+                <input type="text"
+                       id="searchEmployee"
+                       class="form-control"
+                       placeholder="🔍 Search Employee...">
+
+            </div>
+
+            <div class="col-md-6 text-end">
+
+                <span class="badge bg-primary fs-6">
+
+                    Total Employees :
+
+                    <span th:text="${dashboard.employees}"></span>
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover table-striped align-middle"
+                   id="employeeTable">
+
+                <thead class="table-primary">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Joining Date</th>
+                    <th>Salary</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="employee : ${employees}">
+
+                    <td th:text="${employee.id}"></td>
+
+                    <td th:text="${employee.name}"></td>
+
+                    <td th:text="${employee.email}"></td>
+
+                    <td th:text="${employee.phone}"></td>
+
+                    <td th:text="${employee.department}"></td>
+
+                    <td th:text="${employee.designation}"></td>
+
+                    <td th:text="${employee.joiningDate}"></td>
+
+                    <td>
+
+                        ₹ <span th:text="${employee.salary}"></span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(employees)}">
+
+                    <td colspan="8"
+                        class="text-center text-danger fw-bold">
+
+                        <i class="fas fa-folder-open"></i>
+
+                        No Employees Found
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<div th:replace="fragments/adminFooter :: footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+document.getElementById("searchEmployee").addEventListener("keyup", function () {
+
+    let value = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#employeeTable tbody tr");
+
+    rows.forEach(function(row){
+
+        row.style.display =
+            row.innerText.toLowerCase().includes(value)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

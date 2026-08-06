@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Employee Management System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top left,#5b8def 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#61d4b3 0%,transparent 25%),
+    #eef4fb;
+    padding:30px;
+}
+
+.main-card{
+    background:rgba(255,255,255,.95);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(20,50,90,.15);
+    border:1px solid rgba(255,255,255,.5);
+}
+
+.left-side{
+    background:linear-gradient(145deg,#0d6efd,#2c7be5,#4e54c8);
+    color:white;
+    padding:60px 45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    height:100%;
+    position:relative;
+}
+
+.left-side::before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    top:-70px;
+    right:-70px;
+}
+
+.left-side::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(255,255,255,.06);
+    border-radius:50%;
+    bottom:-60px;
+    left:-60px;
+}
+
+.left-side i{
+    font-size:85px;
+    margin-bottom:25px;
+    z-index:2;
+}
+
+.left-side h2{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:20px;
+    z-index:2;
+}
+
+.left-side p{
+    font-size:16px;
+    line-height:1.9;
+    opacity:.92;
+    z-index:2;
+}
+
+.right-side{
+    padding:55px;
+}
+
+.right-side h3{
+    font-size:30px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.right-side p{
+    color:#6c757d;
+    margin-bottom:35px;
+}
+
+.btn{
+    height:58px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:600;
+    border:none;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.btn-primary{
+    background:#0d6efd;
+}
+
+.btn-success{
+    background:#16a34a;
+}
+
+.btn-danger{
+    background:#dc3545;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(13,110,253,.25);
+}
+
+.btn-success:hover{
+    box-shadow:0 12px 30px rgba(22,163,74,.25);
+}
+
+.btn-danger:hover{
+    box-shadow:0 12px 30px rgba(220,53,69,.25);
+}
+
+hr{
+    margin:30px 0;
+    border-color:#dee2e6;
+}
+
+.footer-text{
+    text-align:center;
+    color:#6c757d;
+    font-size:14px;
+}
+
+.footer-text p{
+    margin-bottom:6px;
+}
+
+@media(max-width:768px){
+
+.right-side{
+    padding:35px;
+}
+
+.left-side{
+    padding:40px 30px;
+}
+
+.left-side h2{
+    font-size:28px;
+}
+
+.left-side i{
+    font-size:65px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10">
+
+<div class="main-card">
+
+<div class="row g-0">
+
+<div class="col-md-6">
+
+<div class="left-side">
+
+<i class="fas fa-users-cog"></i>
+
+<h2>Employee Management System</h2>
+
+<p>
+Manage employees, leave requests, asset requests,
+profiles, and administration through one secure,
+modern HR platform.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="right-side">
+
+<h3 class="text-center mb-3">
+Welcome Back
+</h3>
+
+<p class="text-center mb-4">
+Choose how you'd like to continue
+</p>
+
+<a th:href="@{/employee/login}"
+   class="btn btn-primary w-100">
+
+<i class="fas fa-user"></i>
+Employee Login
+
+</a>
+
+<a th:href="@{/employee/register}"
+   class="btn btn-success w-100">
+
+<i class="fas fa-user-plus"></i>
+Employee Registration
+
+</a>
+
+<a th:href="@{/admin/login}"
+   class="btn btn-danger w-100">
+
+<i class="fas fa-user-shield"></i>
+Admin Login
+
+</a>
+
+<hr>
+
+<div class="footer-text">
+
+<p>
+© 2026 Employee Management System
+</p>
+
+<p>
+Built with Spring Boot • Thymeleaf • Bootstrap 5
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

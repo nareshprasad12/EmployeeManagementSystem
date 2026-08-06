@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Employee Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    background:
+        radial-gradient(circle at top left,#5ee7df 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#4facfe 0%,transparent 25%),
+        #edf4fb;
+}
+
+.login-card{
+    background:rgba(255,255,255,.96);
+    border-radius:28px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+}
+
+.left-panel{
+    background:linear-gradient(145deg,#16a34a,#22c55e,#0ea5e9);
+    color:white;
+    padding:60px 45px;
+    height:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+.left-panel::before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    top:-80px;
+    right:-60px;
+}
+
+.left-panel::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(255,255,255,.06);
+    border-radius:50%;
+    bottom:-70px;
+    left:-60px;
+}
+
+.logo{
+    font-size:85px;
+    margin-bottom:25px;
+}
+
+.left-panel h1{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.left-panel p{
+    font-size:17px;
+    line-height:1.8;
+    opacity:.95;
+}
+
+.right-panel{
+    padding:55px;
+}
+
+.right-panel h2{
+    color:#16a34a !important;
+    font-weight:700;
+    margin-bottom:35px !important;
+}
+
+.form-label{
+    font-weight:600;
+    color:#495057;
+    margin-bottom:8px;
+}
+
+.form-control{
+    height:55px;
+    border-radius:14px;
+    border:1px solid #d0d7e2;
+    box-shadow:none;
+    transition:.3s;
+}
+
+.form-control:focus{
+    border-color:#16a34a;
+    box-shadow:0 0 0 .2rem rgba(22,163,74,.15);
+}
+
+.input-group .btn{
+    border-radius:0 14px 14px 0;
+}
+
+.btn-login{
+    height:56px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#16a34a,#15803d);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-login:hover{
+    color:white;
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(22,163,74,.30);
+}
+
+.btn-outline-primary,
+.btn-outline-danger{
+    border-radius:12px;
+    padding:10px 22px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-danger:hover{
+    transform:translateY(-2px);
+}
+
+.alert{
+    border-radius:12px;
+}
+
+hr{
+    margin:30px 0;
+}
+
+.text-muted{
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    .left-panel{
+        padding:45px 30px;
+        text-align:center;
+    }
+
+    .right-panel{
+        padding:35px 25px;
+    }
+
+    .logo{
+        font-size:65px;
+    }
+
+    .left-panel h1{
+        font-size:28px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10">
+
+<div class="login-card">
+
+<div class="row g-0">
+
+<div class="col-md-6">
+
+<div class="left-panel d-flex flex-column justify-content-center align-items-center">
+
+<i class="fas fa-user logo"></i>
+
+<h1>
+
+Employee Portal
+
+</h1>
+
+<p class="text-center">
+
+Employee Management System
+
+<br><br>
+
+Access your profile, apply for leave,
+request company assets and
+track your requests.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="right-panel">
+
+<h2 class="text-center text-success mb-4">
+
+<i class="fas fa-user-circle"></i>
+
+Employee Login
+
+</h2>
+
+<form th:action="@{/employee/login}"
+      method="post">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+<i class="fas fa-envelope"></i>
+
+Email
+
+</label>
+
+<input type="email"
+       name="email"
+       class="form-control"
+       placeholder="Enter Email Address"
+       required>
+
+</div>
+<div class="mb-3">
+
+<label class="form-label">
+
+<i class="fas fa-lock"></i>
+
+Password
+
+</label>
+
+<div class="input-group">
+
+<input type="password"
+       id="password"
+       name="password"
+       class="form-control"
+       placeholder="Enter Password"
+       required>
+
+<button class="btn btn-outline-secondary"
+        type="button"
+        onclick="togglePassword()">
+
+<i class="fas fa-eye"
+   id="eyeIcon"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="alert alert-danger"
+     th:if="${error}"
+     th:text="${error}">
+
+</div>
+
+<button type="submit"
+        class="btn btn-login w-100 mb-3">
+
+<i class="fas fa-right-to-bracket"></i>
+
+Login
+
+</button>
+
+<div class="text-center">
+
+<a th:href="@{/}"
+   class="btn btn-outline-primary me-2">
+
+<i class="fas fa-house"></i>
+
+Home
+
+</a>
+
+<a th:href="@{/admin/login}"
+   class="btn btn-outline-danger">
+
+<i class="fas fa-user-shield"></i>
+
+Admin Login
+
+</a>
+
+</div>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center text-muted">
+
+<p class="mb-1">
+
+Employee Management System
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function togglePassword(){
+
+let password =
+document.getElementById("password");
+
+let eye =
+document.getElementById("eyeIcon");
+
+if(password.type==="password"){
+
+password.type="text";
+
+eye.classList.remove("fa-eye");
+
+eye.classList.add("fa-eye-slash");
+
+}
+else{
+
+password.type="password";
+
+eye.classList.remove("fa-eye-slash");
+
+eye.classList.add("fa-eye");
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

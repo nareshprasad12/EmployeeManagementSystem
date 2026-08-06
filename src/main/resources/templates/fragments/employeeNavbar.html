@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<nav th:fragment="navbar"
+     class="navbar navbar-expand-lg navbar-dark bg-success">
+
+<div class="container-fluid">
+
+<a class="navbar-brand"
+   th:href="@{/employee/dashboard}">
+
+Employee Portal
+
+</a>
+
+<button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#employeeMenu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse"
+     id="employeeMenu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/employee/dashboard}">
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/employee/profile}">
+
+Profile
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/leave/history}">
+
+Leave History
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/asset/history}">
+
+Asset History
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link text-warning"
+   th:href="@{/employee/logout}">
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+</body>
+
+</html>

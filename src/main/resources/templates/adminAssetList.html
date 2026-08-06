@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Asset Requests</title>
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+body{
+
+    background:#eef2f7;
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.page-title{
+
+    font-weight:bold;
+    color:#0d6efd;
+
+}
+
+.card{
+
+    border:none;
+    border-radius:15px;
+
+}
+
+.card-header{
+
+    background:linear-gradient(90deg,#0d6efd,#198754);
+    color:white;
+    border-radius:15px 15px 0 0 !important;
+
+}
+
+.table th{
+
+    text-align:center;
+    vertical-align:middle;
+
+}
+
+.table td{
+
+    text-align:center;
+    vertical-align:middle;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8f9fa;
+    transition:.3s;
+
+}
+
+.badge{
+
+    font-size:13px;
+    padding:8px 12px;
+
+}
+
+.btn{
+
+    margin:2px;
+
+}
+
+.breadcrumb{
+
+    background:white;
+    padding:10px;
+    border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div th:replace="fragments/adminNavbar :: navbar"></div>
+
+<div class="container mt-4">
+
+<nav class="breadcrumb shadow-sm">
+
+<a class="breadcrumb-item"
+   th:href="@{/admin/dashboard}">
+
+Dashboard
+
+</a>
+
+<span class="breadcrumb-item active">
+
+Asset Requests
+
+</span>
+
+</nav>
+
+<h2 class="page-title mb-4">
+
+<i class="fas fa-laptop"></i>
+
+Asset Request Management
+
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5>Pending</h5>
+
+<h2 class="text-warning"
+    th:text="${#lists.size(assets.?[status.name()=='PENDING'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5>Approved</h5>
+
+<h2 class="text-success"
+    th:text="${#lists.size(assets.?[status.name()=='APPROVED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5>Rejected</h5>
+
+<h2 class="text-danger"
+    th:text="${#lists.size(assets.?[status.name()=='REJECTED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h5>Delivered</h5>
+
+<h2 class="text-primary"
+    th:text="${#lists.size(assets.?[status.name()=='DELIVERED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow-lg">
+
+<div class="card-header">
+
+<h3>
+
+<i class="fas fa-box"></i>
+
+Asset Requests
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Employee</th>
+<th>Asset</th>
+<th>Type</th>
+<th>Qty</th>
+<th>Request Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+<tr th:each="asset : ${assets}">
+
+    <td th:text="${asset.id}"></td>
+
+    <td th:text="${asset.employee != null ? asset.employee.name : 'No Employee'}"></td>
+
+    <td th:text="${asset.assetName}"></td>
+
+    <td th:text="${asset.assetType}"></td>
+
+    <td th:text="${asset.quantity}"></td>
+
+    <td th:text="${asset.requestDate}"></td>
+
+    <td>
+
+        <span class="badge bg-warning"
+              th:if="${asset.status.name()=='PENDING'}">
+
+            <i class="fas fa-clock"></i>
+            Pending
+
+        </span>
+
+        <span class="badge bg-success"
+              th:if="${asset.status.name()=='APPROVED'}">
+
+            <i class="fas fa-check-circle"></i>
+            Approved
+
+        </span>
+
+        <span class="badge bg-danger"
+              th:if="${asset.status.name()=='REJECTED'}">
+
+            <i class="fas fa-times-circle"></i>
+            Rejected
+
+        </span>
+
+        <span class="badge bg-primary"
+              th:if="${asset.status.name()=='DELIVERED'}">
+
+            <i class="fas fa-box-open"></i>
+            Delivered
+
+        </span>
+
+    </td>
+
+    <td>
+
+        <a th:if="${asset.status.name()=='PENDING'}"
+           th:href="@{/admin/asset/approve/{id}(id=${asset.id})}"
+           class="btn btn-success btn-sm">
+
+            <i class="fas fa-check"></i>
+
+            Approve
+
+        </a>
+
+        <a th:if="${asset.status.name()=='PENDING'}"
+           th:href="@{/admin/asset/reject/{id}(id=${asset.id})}"
+           class="btn btn-danger btn-sm">
+
+            <i class="fas fa-times"></i>
+
+            Reject
+
+        </a>
+
+        <a th:if="${asset.status.name()=='APPROVED'}"
+           th:href="@{/admin/asset/deliver/{id}(id=${asset.id})}"
+           class="btn btn-primary btn-sm">
+
+            <i class="fas fa-truck"></i>
+
+            Deliver
+
+        </a>
+
+        <span class="text-success fw-bold"
+              th:if="${asset.status.name()=='DELIVERED'}">
+
+            <i class="fas fa-check-double"></i>
+
+            Completed
+
+        </span>
+
+    </td>
+
+</tr>
+
+<tr th:if="${#lists.isEmpty(assets)}">
+
+    <td colspan="8"
+        class="text-center text-danger fw-bold">
+
+        <i class="fas fa-folder-open"></i>
+
+        No Asset Requests Found
+
+    </td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a th:href="@{/admin/dashboard}"
+       class="btn btn-secondary">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<div th:replace="fragments/adminFooter :: footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

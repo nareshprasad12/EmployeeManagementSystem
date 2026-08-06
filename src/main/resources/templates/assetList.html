@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>My Asset Requests</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+
+    background:#eef2f7;
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.page-title{
+
+    color:#198754;
+    font-weight:bold;
+
+}
+
+.card{
+
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.card-header{
+
+    background:linear-gradient(90deg,#198754,#0d6efd);
+    color:white;
+    border-radius:18px 18px 0 0 !important;
+
+}
+
+.table th,
+.table td{
+
+    text-align:center;
+    vertical-align:middle;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8f9fa;
+
+}
+
+.badge{
+
+    padding:8px 14px;
+    font-size:13px;
+
+}
+
+.btn{
+
+    margin:2px;
+    border-radius:20px;
+
+}
+
+.breadcrumb{
+
+    background:white;
+    border-radius:10px;
+    padding:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Employee Navbar -->
+
+<div th:replace="fragments/employeeNavbar :: navbar"></div>
+
+<div class="container mt-4">
+
+<nav class="breadcrumb shadow-sm">
+
+<a class="breadcrumb-item"
+   th:href="@{/employee/dashboard}">
+
+Dashboard
+
+</a>
+
+<span class="breadcrumb-item active">
+
+My Asset Requests
+
+</span>
+
+</nav>
+
+<h2 class="page-title mb-4">
+
+<i class="fas fa-box"></i>
+
+My Asset Requests
+
+</h2>
+
+<!-- Statistics -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h5>
+
+<i class="fas fa-clock text-warning"></i>
+
+Pending
+
+</h5>
+
+<h2 class="text-warning"
+th:text="${#lists.size(assets.?[status.name()=='PENDING'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h5>
+
+<i class="fas fa-check-circle text-success"></i>
+
+Approved
+
+</h5>
+
+<h2 class="text-success"
+th:text="${#lists.size(assets.?[status.name()=='APPROVED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h5>
+
+<i class="fas fa-times-circle text-danger"></i>
+
+Rejected
+
+</h5>
+
+<h2 class="text-danger"
+th:text="${#lists.size(assets.?[status.name()=='REJECTED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body text-center">
+
+<h5>
+
+<i class="fas fa-truck text-primary"></i>
+
+Delivered
+
+</h5>
+
+<h2 class="text-primary"
+th:text="${#lists.size(assets.?[status.name()=='DELIVERED'])}">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow-lg">
+
+<div class="card-header">
+
+<h3>
+
+<i class="fas fa-laptop"></i>
+
+Asset History
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped table-hover align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Asset Name</th>
+<th>Type</th>
+<th>Quantity</th>
+<th>Request Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+<tr th:each="asset : ${assets}">
+
+    <td th:text="${asset.id}"></td>
+
+    <td th:text="${asset.assetName}"></td>
+
+    <td th:text="${asset.assetType}"></td>
+
+    <td th:text="${asset.quantity}"></td>
+
+    <td th:text="${asset.requestDate}"></td>
+
+    <td>
+
+        <span class="badge bg-warning"
+              th:if="${asset.status.name()=='PENDING'}">
+
+            <i class="fas fa-clock"></i>
+
+            Pending
+
+        </span>
+
+        <span class="badge bg-success"
+              th:if="${asset.status.name()=='APPROVED'}">
+
+            <i class="fas fa-check-circle"></i>
+
+            Approved
+
+        </span>
+
+        <span class="badge bg-danger"
+              th:if="${asset.status.name()=='REJECTED'}">
+
+            <i class="fas fa-times-circle"></i>
+
+            Rejected
+
+        </span>
+
+        <span class="badge bg-primary"
+              th:if="${asset.status.name()=='DELIVERED'}">
+
+            <i class="fas fa-truck"></i>
+
+            Delivered
+
+        </span>
+
+    </td>
+
+    <td>
+
+        <a th:if="${asset.status.name()=='PENDING'}"
+           th:href="@{/asset/edit/{id}(id=${asset.id})}"
+           class="btn btn-warning btn-sm rounded-pill">
+
+            <i class="fas fa-edit"></i>
+
+            Edit
+
+        </a>
+
+        <a th:if="${asset.status.name()=='PENDING'}"
+           th:href="@{/asset/delete/{id}(id=${asset.id})}"
+           class="btn btn-danger btn-sm rounded-pill"
+           onclick="return confirm('Are you sure you want to delete this asset request?')">
+
+            <i class="fas fa-trash"></i>
+
+            Delete
+
+        </a>
+
+        <span class="text-success fw-bold"
+              th:if="${asset.status.name()=='APPROVED'}">
+
+            <i class="fas fa-lock"></i>
+
+            Approved
+
+        </span>
+
+        <span class="text-danger fw-bold"
+              th:if="${asset.status.name()=='REJECTED'}">
+
+            <i class="fas fa-ban"></i>
+
+            Rejected
+
+        </span>
+
+        <span class="text-primary fw-bold"
+              th:if="${asset.status.name()=='DELIVERED'}">
+
+            <i class="fas fa-check-double"></i>
+
+            Delivered
+
+        </span>
+
+    </td>
+
+</tr>
+
+<tr th:if="${#lists.isEmpty(assets)}">
+
+    <td colspan="7"
+        class="text-center text-danger fw-bold">
+
+        <i class="fas fa-folder-open"></i>
+
+        No Asset Requests Found
+
+    </td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Search & Total -->
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <input type="text"
+               id="searchAsset"
+               class="form-control"
+               placeholder="🔍 Search Asset Name...">
+
+    </div>
+
+    <div class="col-md-6 text-end">
+
+        <span class="badge bg-success fs-6">
+
+            Total Requests :
+
+            <span th:text="${#lists.size(assets)}"></span>
+
+        </span>
+
+    </div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="text-center mt-4">
+
+    <a th:href="@{/asset/request}"
+       class="btn btn-success rounded-pill px-4">
+
+        <i class="fas fa-plus-circle"></i>
+
+        Request Asset
+
+    </a>
+
+    <a th:href="@{/employee/dashboard}"
+       class="btn btn-secondary rounded-pill px-4">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Employee Footer -->
+
+<div th:replace="fragments/employeeFooter :: footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+document.getElementById("searchAsset").addEventListener("keyup", function(){
+
+    let value = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("tbody tr");
+
+    rows.forEach(function(row){
+
+        row.style.display =
+            row.innerText.toLowerCase().includes(value)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
